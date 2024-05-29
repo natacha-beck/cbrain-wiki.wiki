@@ -92,12 +92,14 @@ Then fill the form as indicated here:
 
 1. General setup:
 
-[[setup-guide/images/01_SetupRocky.png]]
+[[/setup-guide/images/01_SetupRocky.png]]
 
 2. Configure the cache
-[[setup-guide/images/02_SetupRocky.png]]
+
+[[/setup-guide/images/02_SetupRocky.png]]
 
 3. Configure the Cluster Management system
-[[setup-guide/images/03_SetupRocky.png]]
+
+[[/setup-guide/images/03_SetupRocky.png]]
 
 
