@@ -4,7 +4,7 @@
   * [[Common Setup]]
   * [[BrainPortal Setup]]
   * [[Bourreau Setup]]
-  * [[Setup Rocky Linux]]
+  * [[Setup Bourreau on Rocky Linux]]
 * [[Development Hints]]
 * [[Production Hints]]
 * [[Communications]]
