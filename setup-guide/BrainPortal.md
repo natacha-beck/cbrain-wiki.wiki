@@ -1,4 +1,4 @@
-# Install the Bourreau
+# Install the BrainPortal
 
 Follow instruction on the [BrainPortal Setup page](https://github.com/aces/cbrain/wiki/BrainPortal-Setup)
 
