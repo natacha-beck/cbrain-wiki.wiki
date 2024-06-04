@@ -1,6 +1,6 @@
 ## Introduction
 
-This document is the third section of three explaining how to 
+This document is the third section of three explaining how to
 install the CBRAIN platform:
 
   [[Common Setup]] -> [[BrainPortal Setup]] -> **Bourreau Setup**
@@ -26,9 +26,9 @@ where a particular execution environment is needed.
 ## 1. Bourreau CBRAIN Application
 
 We assume that the code has been deployed and the files
-configured according to the previous steps in the guide. 
-At this point, the remaining configuration steps for a Bourreau 
-server can mostly be performed from the within the BrainPortal interface, 
+configured according to the previous steps in the guide.
+At this point, the remaining configuration steps for a Bourreau
+server can mostly be performed from the within the BrainPortal interface,
 but there is one exception: the SSH connection between the two applications.
 
 <a name="ssh" />
@@ -81,15 +81,15 @@ from the BrainPortal side and _make sure that no password is requested_ this tim
 ssh buser@bhost hostname  # attempting to run the 'hostname' command remotely
 ```
 
-Finally, verify that running a non-interactive SSH command such as 
-that shown above works within the RVM environment on the Bourreau 
+Finally, verify that running a non-interactive SSH command such as
+that shown above works within the RVM environment on the Bourreau
 side. This can be done using the following command:
 
 ```bash
 ssh buser@bhost rvm info
 ```
 
-If a message is shown, such as `rvm: command not found`, or the 
+If a message is shown, such as `rvm: command not found`, or the
 `rvm info` output does NOT list the same thing as when you connect
 interactively to `bhost`, then it is necessary to modify the bash initialization
 files. A standard RVM installation typically adds a line at the
@@ -120,8 +120,8 @@ copy it as `config_bourreau.rb`, edit it and give your Bourreau a simple
 name in the variable `CBRAIN_RAILS_APP_NAME`. These are the same steps
 you performed for the Portal side, but with a different configuration file.
 
-It is now possible to configure the Bourreau 
-using the BrainPortal interface. Log in as admin, go back to the Server 
+It is now possible to configure the Bourreau
+using the BrainPortal interface. Log in as admin, go back to the Server
 index page (click on the 'Servers' tab), and click on `Create New Server'
 to bring up the required form.
 
@@ -140,6 +140,9 @@ Bourreau server.
     on a different port, specify it here.
   * **Rails Server Directory**: The full path where the Bourreau
     Rails application code is installed, for instance, `/home/user/cbrain/Bourreau`.
+
+[[/setup-guide/images/bourreau_info.png]]
+
 * In the `Cache Management Configuration` section:
   * **Path to Data Provider caches**: Just like the BrainPortal application, each
     Bourreau needs its own directory where it can cache data. Create a new empty
@@ -148,29 +151,35 @@ Bourreau server.
     a cache by any other CBRAIN Rails application. If the Bourreau is on
     the frontend of a supercomputer, this directory should be on a filesystem
     visible from all the compute nodes of the supercomputer.
+
+[[/setup-guide/images/cache_management_configuration.png]]
+
 * In the `Cluster Management System Configuration` section:
-  * **Type of cluster**: The Bourreau schedules tasks on a supercomputer cluster, 
-    or on your own machine. Enter the type of cluster you have access to on the 
-    machine where the Bourreau is installed. Typically, supercomputers have cluster 
-    management systems with names such as _SGE (Sun Grid Engine)_, _Torque_ or 
-    _MOAB_. UNIX can also be selected, in which case no cluster management 
-    system is used, but the Bourreau simply launches the tasks as standard UNIX 
-    processes. This is usually a very good choice for a programmer's development 
+  * **Type of cluster**: The Bourreau schedules tasks on a supercomputer cluster,
+    or on your own machine. Enter the type of cluster you have access to on the
+    machine where the Bourreau is installed. Typically, supercomputers have cluster
+    management systems with names such as _SGE (Sun Grid Engine)_, _Torque_ or
+    _MOAB_. UNIX can also be selected, in which case no cluster management
+    system is used, but the Bourreau simply launches the tasks as standard UNIX
+    processes. This is usually a very good choice for a programmer's development
     environment.
   * **Path to shared work directory**: Just like for the cache directory, this needs
-    to be configured with the full path to an empty directory created on the Bourreau 
-    side. And again, it must not be shared with any other resource. This directory is 
-    the location where subdirectories are created for each task launched on this Bourreau. 
-    If the Bourreau is on the frontend of a supercomputer, then this directory should be 
-    on a filesystem visible from all the compute nodes of that supercomputer.  For a 
+    to be configured with the full path to an empty directory created on the Bourreau
+    side. And again, it must not be shared with any other resource. This directory is
+    the location where subdirectories are created for each task launched on this Bourreau.
+    If the Bourreau is on the frontend of a supercomputer, then this directory should be
+    on a filesystem visible from all the compute nodes of that supercomputer.  For a
     programmer's personal development environment, any new empty directory is fine.
+
+[[/setup-guide/images/cluster_management_system_configuration.png]]
+
 * In the `Bourreau Workers Configuration` section:
   * **Number of workers**: Configure a small number of worker subprocesses that
     are launched on the Bourreau side to handle the tasks running there. On a
     development machine, a single worker checking the task list once every 10
     seconds is a good choice. On the production frontend of a supercomputer, with
     tasks lasting several hours each and dozens of users simultaneously submitting
-    new ones regularly, it would be appropriate to have 3 or 4 workers checking the 
+    new ones regularly, it would be appropriate to have 3 or 4 workers checking the
     task list once per minute or even less.
 
 After editing each section, click 'Update' to save the values.
@@ -201,7 +210,7 @@ are configured for it by the CBRAIN administrator.
 
 Refer to the [[Troubleshooting]] and [[FAQ]] documents for hints
 and general help about common issues. If these documents do not
-provide answers to your questions, you might consider contacting us. 
+provide answers to your questions, you might consider contacting us.
 Our contact information is at the bottom of the [[Home]] page.
 
 **Note**: Original author of this document is Pierre Rioux

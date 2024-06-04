@@ -4,10 +4,7 @@
   * [[Common Setup]]
   * [[BrainPortal Setup]]
   * [[Bourreau Setup]]
-  * On Rocky Linux
-    * [[Common]]
-    * [[BrainPortal]]
-    * [[Bourreau]]
+  * [[CBRAIN On Rocky Linux]]
 * [[Development Hints]]
 * [[Production Hints]]
 * [[Communications]]

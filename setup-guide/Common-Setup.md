@@ -1,6 +1,6 @@
 ## Introduction
 
-This document is the first section of three explaining how to install 
+This document is the first section of three explaining how to install
 the CBRAIN platform:
 
   **Common Setup** -> [[BrainPortal Setup]] -> [[Bourreau Setup]]
@@ -16,9 +16,9 @@ This document describes the initial installation steps for either:
 * A personal CBRAIN server for development by an individual programmer, or
 * A production server for multiple users.
 
-It is assumed that the person reading this document is a reasonably competent UNIX 
-user and familiar with command-line environments, as well as typical system 
-administration concepts such as libraries, packages, filesystem paths, networking and 
+It is assumed that the person reading this document is a reasonably competent UNIX
+user and familiar with command-line environments, as well as typical system
+administration concepts such as libraries, packages, filesystem paths, networking and
 environment variables.
 
 All commands shown in this guide use the _bash_ command-line interpreter.
@@ -74,8 +74,8 @@ these environments can be found in the document on [[Development Hints]].
 A _production_ environment usually consists of a set of multiple
 instances of the BrainPortal application running on the main web
 server and a single Bourreau application running separately on
-each of the supercomputer clusters that are available to users. 
-Information about deploying a production environment can be found in the 
+each of the supercomputer clusters that are available to users.
+Information about deploying a production environment can be found in the
 document on [[Production Hints]].
 
 As a side note, _Bourreau_ (pronounced "Boo-Row") is the French
@@ -93,14 +93,14 @@ basic requirements.
 
 #### i. Supported operating systems
 
-CBRAIN has been developed and deployed successfully on two major classes 
+CBRAIN has been developed and deployed successfully on two major classes
 of operating systems:
 
 * Mac OS X, versions named Snow Leopard all the way to Mavericks
   (and it would probably work on later versions too).
 * Linux, in particular the CentOS and Ubuntu distributions.
 
-With a few adjustments to the following instructions, CBRAIN can likely 
+With a few adjustments to the following instructions, CBRAIN can likely
 be deployed on many other flavors of Linux or other UNIX operating systems.
 
 <a name="openssh" />
@@ -108,33 +108,39 @@ be deployed on many other flavors of Linux or other UNIX operating systems.
 #### ii. OpenSSH
 
 OpenSSH is normally installed on the aforementioned operating
-systems. If you are using Linux and it has not been installed, use the local 
+systems. If you are using Linux and it has not been installed, use the local
 package manager to install it or ask the system administrator to do so.
 
 <a name="mysql" />
 
 #### iii. MySQL (or MariaDB)
 
-Access to a MySQL server is necessary. You can either install your own 
-MySQL server or use one already available. It is necessary to have on 
+Access to a MySQL server is necessary. You can either install your own
+MySQL server or use one already available. It is necessary to have on
 the server:
 
 * A standard user account (do not use the root account!).
-* A database with full write access. This database must also be blank, 
+* A database with full write access. This database must also be blank,
   meaning that it exists (with any name that you choose) but
   there are *NO TABLES* in it yet.
 
 It is outside the scope of this guide to describe the steps necessary
 to set up such a system. But there is plenty of documentation online
-explaining how to install a MySQL server, create an account, and 
-create a database on it. Nevertheless, the basic steps for 
-setting up a MySQL administrator account (assuming we are creating a 
+explaining how to install a MySQL server, create an account, and
+create a database on it. Nevertheless, the basic steps for
+setting up a MySQL administrator account (assuming we are creating a
 database for a development environment) are as follows:
 
 ```sql
 create database cbrain_dev;
 create user     'cbrain'@'localhost' identified by 'oh-oh-this-is-a-pw';
 grant all on cbrain_dev.* to 'cbrain'@'localhost';
+```
+
+**Note**: It is possible that you have to create the database with the following collation `utf8mb4_unicode_ci`.
+
+```sql
+create database cbrain_dev collate utf8mb4_unicode_ci;
 ```
 
 Note that the database is never accessed from any other machine than
@@ -153,7 +159,7 @@ perfectly well with it too.
 
 #### iv. Xcode for Mac OS X
 
-If Mac OS X is used for development, then it is necessary to install 
+If Mac OS X is used for development, then it is necessary to install
 Xcode. A typical Macintosh computer does not come with any development
 tools and so they must be installed separately. Xcode is free and
 provided by Apple as a download.
@@ -171,7 +177,7 @@ made much simpler by the use of a few excellent external applications.
 
 [RVM](https://rvm.io/) (Ruby Version Manager) is an all-in-one
 solution for installing and managing Ruby interpreters and Ruby
-libraries packaged as _gems_.  The instructions for installing RVM 
+libraries packaged as _gems_.  The instructions for installing RVM
 with a UNIX account can be found on the web site. We recommend setting
 up a plain RVM environment without installing any other components
 right away: the RVM documentation proposes an all-in-one installation
@@ -197,8 +203,8 @@ The steps are as follows:
   rvm info
   ```
 
-A report shows the version of RVM that is installed and possibly other 
-system information. If instead the message `rvm: command not found` is shown, 
+A report shows the version of RVM that is installed and possibly other
+system information. If instead the message `rvm: command not found` is shown,
 then either you did not log out or RVM was not installed properly.
 
 <a name="ruby" />
@@ -206,7 +212,7 @@ then either you did not log out or RVM was not installed properly.
 #### ii. Ruby
 
 It is important to consider which version of Ruby to install. CBRAIN
-has been tested and deployed on many Ruby versions including Ruby 2.2.0. This is the version that is currently 
+has been tested and deployed on many Ruby versions including Ruby 2.2.0. This is the version that is currently
 recommended (minor upgrades to this version are fine too). Ruby versions before 2.0 may not work well.
 
 In the following steps, RVM is used to install Ruby.
@@ -215,14 +221,14 @@ In the following steps, RVM is used to install Ruby.
 rvm install 2.4.1
 ```
 
-This is often a step where problems occur; to install Ruby there are 
+This is often a step where problems occur; to install Ruby there are
 several system libraries and packages that must also
 be installed and RVM attempts to install them. If you are using
-a system where you do not have administrative privileges, ask the 
-sysadmin to do this for you. Once these packages are installed, 
+a system where you do not have administrative privileges, ask the
+sysadmin to do this for you. Once these packages are installed,
 try installing Ruby again a second time.
 
-Once Ruby is installed, use the following commands for RVM to use it 
+Once Ruby is installed, use the following commands for RVM to use it
 as a default whenever you connect:
 
 ```bash
@@ -236,8 +242,8 @@ You can run 'rvm info' again to make sure this version is selected.
 
 #### iii. CBRAIN code base
 
-Next extract the CBRAIN code base to the location where you 
-plan to deploy it. The easiest way to do this is to clone the 
+Next extract the CBRAIN code base to the location where you
+plan to deploy it. The easiest way to do this is to clone the
 repository directly from GitHub.
 
 ```bash
@@ -254,8 +260,8 @@ and `Bourreau`.
 #### iv. Gems<a name="gems" />
 
 Ruby Gems are convenient packages for Ruby libraries and applications.
-A consequence of installing Ruby with RVM, as described above, is that 
-you should now have access to a utility called 'bundler' which provides 
+A consequence of installing Ruby with RVM, as described above, is that
+you should now have access to a utility called 'bundler' which provides
 a nice front-end to installing and encapsulating a bunch of Ruby gems. If
 'bundler' is not installed (you can check with 'which bundle') then
 you can install it with:
@@ -264,15 +270,15 @@ you can install it with:
 gem install bundler --no-ri --no-rdoc
 ```
 
-At this point the steps are different, depending on 
+At this point the steps are different, depending on
 which of the following components you want to install:
 
 * The *BrainPortal* application (the web frontend),
 * The *Bourreau* (the execution server side application), or
-* *Both* 
+* *Both*
 
-If you want to install the BrainPortal application, run the bundler 
-from its directory and all the required Ruby Gems are installed. 
+If you want to install the BrainPortal application, run the bundler
+from its directory and all the required Ruby Gems are installed.
 Carry out the following steps:
 
 ```bash
@@ -292,7 +298,7 @@ The BrainPortal and Bourreau side each has a particular set of gems that they
 require, with some gems common to both. There are several gems that require
 compilation of custom code and this is where most installation problems
 occur. Often it is simply a matter of installing some development libraries
-on the system. 
+on the system.
 
 Here is a table of libraries that are often required:
 
@@ -306,7 +312,7 @@ Here is a table of libraries that are often required:
 | libyaml-devel         | libyaml-dev             |
 
 There is one more step, once all of the gems are installed. Because of a
-tiny bug in the install process of the gem 'sys-proctable', it is necessary 
+tiny bug in the install process of the gem 'sys-proctable', it is necessary
 to use the following procedure:
 * Find out where the gem has been installed by the bundler.
 * Go to that directory.
@@ -326,10 +332,10 @@ to use the following procedure:
 Some components of CBRAIN can be installed separately. They
 are distributed in plugins _packages_; the structure of these
 packages is described in the [[Plugins Structure]] document,
-but for the moment we only install the default components 
-that come with the base CBRAIN installation. If there are other 
-third-party plugins packages that you want to use, extract 
-them under 'BrainPortal/cbrain_plugins' first (even if right now 
+but for the moment we only install the default components
+that come with the base CBRAIN installation. If there are other
+third-party plugins packages that you want to use, extract
+them under 'BrainPortal/cbrain_plugins' first (even if right now
 you plan to install only a Bourreau).
 
 Installing the plugins packages requires running a rake task.
@@ -360,8 +366,8 @@ This rake task can be run many times without causing any problems.
 
 ## 4. Moving on
 
-At this point most of the basic files and programs needed to 
-configure either the BrainPortal or Bourreau application are 
+At this point most of the basic files and programs needed to
+configure either the BrainPortal or Bourreau application are
 in place.
 
 * If you are installing a BrainPortal application, then follow the
@@ -377,7 +383,7 @@ in place.
 
 Refer to the [[Troubleshooting]] and [[FAQ]] documents for general information
 and hints about common issues. If these documents do not provide answers to your
-questions, then you might consider contacting us. Our contact information is at 
+questions, then you might consider contacting us. Our contact information is at
 the bottom of the [[Home]] page.
 
 **Note**: Original author of this document is Pierre Rioux
