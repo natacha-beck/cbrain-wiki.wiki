@@ -1,10 +1,10 @@
 # CBRAIN on Rocky Linux installation
 
-These notes was taken during the installation of CBRAIN on Rocky Linux.
+These notes were taken during the installation of CBRAIN on Rocky Linux.
 
 ## Common Setup
 
-Ruby and various pre-requesite (mysql, libsodium...) need to be installed on Portal host (a.k.a: phost) an on Bourreau host (a.k.a: bhost).
+Ruby and various pre-requesite (mysql, libsodium...) need to be installed on Portal host (a.k.a: phost) and on Bourreau host (a.k.a: bhost).
 
 ### As root
 
